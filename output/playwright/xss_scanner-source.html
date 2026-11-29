@@ -1,0 +1,103 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <title>반사형 XSS 후보 탐지</title><style>
+    *{box-sizing:border-box}body{margin:0;background:#eaf0f5;color:#12283c;font:16px/1.6 'Segoe UI','Malgun Gothic',sans-serif}
+    main{margin:32px auto;max-width:1420px;background:white;padding:32px 40px;border-top:6px solid #16756c}
+    .tag{letter-spacing:2px;color:#16756c;font-size:12px;font-weight:700}h1{font-size:32px;margin:8px 0}p{color:#526278;margin:0 0 24px}
+    pre{font:15px/1.65 Consolas,'Malgun Gothic',monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+    .source pre{white-space:pre-wrap;font-size:15px;line-height:1.7}.source{overflow:auto}.linenos{padding-right:20px;color:#7a8793}
+    pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.source .hll { background-color: #ffffcc }
+.source { background: #f0f0f0; }
+.source .c { color: #60A0B0; font-style: italic } /* Comment */
+.source .err { border: 1px solid #F00 } /* Error */
+.source .k { color: #007020; font-weight: bold } /* Keyword */
+.source .o { color: #666 } /* Operator */
+.source .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.source .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.source .cp { color: #007020 } /* Comment.Preproc */
+.source .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.source .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.source .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.source .gd { color: #A00000 } /* Generic.Deleted */
+.source .ge { font-style: italic } /* Generic.Emph */
+.source .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.source .gr { color: #F00 } /* Generic.Error */
+.source .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.source .gi { color: #00A000 } /* Generic.Inserted */
+.source .go { color: #888 } /* Generic.Output */
+.source .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.source .gs { font-weight: bold } /* Generic.Strong */
+.source .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.source .gt { color: #04D } /* Generic.Traceback */
+.source .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.source .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.source .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.source .kp { color: #007020 } /* Keyword.Pseudo */
+.source .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.source .kt { color: #902000 } /* Keyword.Type */
+.source .m { color: #40A070 } /* Literal.Number */
+.source .s { color: #4070A0 } /* Literal.String */
+.source .na { color: #4070A0 } /* Name.Attribute */
+.source .nb { color: #007020 } /* Name.Builtin */
+.source .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.source .no { color: #60ADD5 } /* Name.Constant */
+.source .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.source .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.source .ne { color: #007020 } /* Name.Exception */
+.source .nf { color: #06287E } /* Name.Function */
+.source .nl { color: #002070; font-weight: bold } /* Name.Label */
+.source .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.source .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.source .nv { color: #BB60D5 } /* Name.Variable */
+.source .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.source .w { color: #BBB } /* Text.Whitespace */
+.source .mb { color: #40A070 } /* Literal.Number.Bin */
+.source .mf { color: #40A070 } /* Literal.Number.Float */
+.source .mh { color: #40A070 } /* Literal.Number.Hex */
+.source .mi { color: #40A070 } /* Literal.Number.Integer */
+.source .mo { color: #40A070 } /* Literal.Number.Oct */
+.source .sa { color: #4070A0 } /* Literal.String.Affix */
+.source .sb { color: #4070A0 } /* Literal.String.Backtick */
+.source .sc { color: #4070A0 } /* Literal.String.Char */
+.source .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.source .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.source .s2 { color: #4070A0 } /* Literal.String.Double */
+.source .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.source .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.source .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.source .sx { color: #C65D09 } /* Literal.String.Other */
+.source .sr { color: #235388 } /* Literal.String.Regex */
+.source .s1 { color: #4070A0 } /* Literal.String.Single */
+.source .ss { color: #517918 } /* Literal.String.Symbol */
+.source .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.source .fm { color: #06287E } /* Name.Function.Magic */
+.source .vc { color: #BB60D5 } /* Name.Variable.Class */
+.source .vg { color: #BB60D5 } /* Name.Variable.Global */
+.source .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.source .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.source .il { color: #40A070 } /* Literal.Number.Integer.Long */</style><main><div class="tag">PYVULNSCAN / PROJECT EVIDENCE</div><h1>반사형 XSS 후보 탐지</h1><p>실제 소스 · 고유 마커 / HTML 응답 / 페이로드 원문 반사 확인</p><div class="source"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="linenos"> 2</span><span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">uuid4</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyvulnscan.core.crawler</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_html</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">pyvulnscan.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Finding</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="k">def</span><span class="w"> </span><span class="nf">scan</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">client</span><span class="p">):</span>
+<span class="linenos"> 9</span>    <span class="n">templates</span> <span class="o">=</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"payloads"</span> <span class="o">/</span> <span class="s2">"xss_payloads.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+<span class="linenos">10</span>    <span class="k">for</span> <span class="n">template</span> <span class="ow">in</span> <span class="nb">filter</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">templates</span><span class="p">):</span>
+<span class="linenos">11</span>        <span class="n">payload</span> <span class="o">=</span> <span class="n">template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">marker</span><span class="o">=</span><span class="n">uuid4</span><span class="p">()</span><span class="o">.</span><span class="n">hex</span><span class="p">[:</span><span class="mi">16</span><span class="p">])</span>
+<span class="linenos">12</span>        <span class="n">response</span> <span class="o">=</span> <span class="n">point</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">payload</span><span class="p">)</span>
+<span class="linenos">13</span>        <span class="k">if</span> <span class="n">is_html</span><span class="p">(</span><span class="n">response</span><span class="p">)</span> <span class="ow">and</span> <span class="n">payload</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="p">:</span>
+<span class="linenos">14</span>            <span class="c1"># Exact reflection is a useful lead, but not proof of JavaScript execution.</span>
+<span class="linenos">15</span>            <span class="k">return</span> <span class="p">[</span><span class="n">Finding</span><span class="p">(</span><span class="s2">"Potential Reflected XSS"</span><span class="p">,</span> <span class="s2">"Medium"</span><span class="p">,</span> <span class="n">response</span><span class="o">.</span><span class="n">url</span><span class="p">,</span>
+<span class="linenos">16</span>                            <span class="n">payload</span><span class="p">,</span> <span class="s2">"출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오."</span><span class="p">,</span>
+<span class="linenos">17</span>                            <span class="n">point</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">parameter</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="s2">"unescaped-reflection"</span><span class="p">)]</span>
+<span class="linenos">18</span>    <span class="k">return</span> <span class="p">[]</span>
+</pre></div>
+</main></html>

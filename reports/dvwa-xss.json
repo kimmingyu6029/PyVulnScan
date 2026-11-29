@@ -1,0 +1,99 @@
+{
+  "target": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=hello",
+  "scans": [
+    "headers",
+    "xss",
+    "sqli"
+  ],
+  "scan_timestamp": "2026-11-29T18:13:13.253156+00:00",
+  "findings": [
+    {
+      "type": "Missing Content-Security-Policy",
+      "severity": "Medium",
+      "url": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=hello",
+      "evidence": "Content-Security-Policy is absent or empty.",
+      "remediation": "허용할 스크립트 출처를 정의한 Content-Security-Policy를 설정하십시오.",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "Missing frame protection",
+      "severity": "Low",
+      "url": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=hello",
+      "evidence": "No DENY/SAMEORIGIN X-Frame-Options or CSP frame-ancestors directive.",
+      "remediation": "X-Frame-Options: DENY/SAMEORIGIN 또는 CSP frame-ancestors를 설정하십시오.",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "Missing X-Content-Type-Options",
+      "severity": "Low",
+      "url": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=hello",
+      "evidence": "X-Content-Type-Options: nosniff is absent.",
+      "remediation": "X-Content-Type-Options: nosniff를 설정하십시오.",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "Server version disclosure",
+      "severity": "Info",
+      "url": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=hello",
+      "evidence": "Server: Apache/2.4.69 (Debian)",
+      "remediation": "불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "Server version disclosure",
+      "severity": "Info",
+      "url": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=hello",
+      "evidence": "X-Powered-By: PHP/8.5.12",
+      "remediation": "불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "Potential Reflected XSS",
+      "severity": "Medium",
+      "url": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=%22%3E%3Cscript%3Ealert%28%27PVS_XSS_375e4475e6874d1d%27%29%3C%2Fscript%3E",
+      "evidence": "\"><script>alert('PVS_XSS_375e4475e6874d1d')</script>",
+      "remediation": "출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.",
+      "method": "GET",
+      "parameter": "name",
+      "parameter_index": 0,
+      "payload": "\"><script>alert('PVS_XSS_375e4475e6874d1d')</script>",
+      "confidence": "unescaped-reflection"
+    }
+  ],
+  "warnings": [],
+  "requests_sent": 13,
+  "injection_points": 2,
+  "status": "complete",
+  "schema_version": "1.0",
+  "summary": {
+    "High": 0,
+    "Medium": 2,
+    "Low": 2,
+    "Info": 2
+  },
+  "limitations": [
+    "XSS results identify unescaped HTML reflection; browser execution is not verified.",
+    "SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.",
+    "Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks."
+  ]
+}

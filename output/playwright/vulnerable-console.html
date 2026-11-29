@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r1 {color: #008080; text-decoration-color: #008080; font-weight: bold}
+.r2 {font-style: italic}
+.r3 {font-weight: bold}
+.r4 {color: #808000; text-decoration-color: #808000}
+.r5 {color: #008080; text-decoration-color: #008080}
+.r6 {color: #000080; text-decoration-color: #000080}
+.r7 {color: #800000; text-decoration-color: #800000}
+.r8 {color: #7f7f7f; text-decoration-color: #7f7f7f}
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span class="r1">PyVulnScan 1.0 | Authorized web security checks</span>
+Target: http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1
+Status: complete | Requests: 23 | Injection points: 4
+High: 2 | Medium: 3 | Low: 2 | Info: 1
+<span class="r2">                                         Findings (heuristic checks)                                          </span>
+┌──────────┬─────────────────────────────────────┬────────────────────┬──────────────────────────────────────┐
+│<span class="r3"> Severity </span>│<span class="r3"> Finding                             </span>│<span class="r3"> Method / Parameter </span>│<span class="r3"> Evidence                             </span>│
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r4">Medium  </span> │ Missing Content-Security-Policy     │ GET / -            │ Content-Security-Policy is absent or │
+│          │                                     │                    │ empty.                               │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r5">Low     </span> │ Missing frame protection            │ GET / -            │ No DENY/SAMEORIGIN X-Frame-Options   │
+│          │                                     │                    │ or CSP frame-ancestors directive.    │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r5">Low     </span> │ Missing X-Content-Type-Options      │ GET / -            │ X-Content-Type-Options: nosniff is   │
+│          │                                     │                    │ absent.                              │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r6">Info    </span> │ Server version disclosure           │ GET / -            │ Server: PyVulnScan-Lab/1.0           │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r4">Medium  </span> │ Potential Reflected XSS             │ GET / q            │ &quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_55ea5688d50 │
+│          │                                     │                    │ f4397&#x27;)&lt;/script&gt;                     │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r7">High    </span> │ Potential Error-based SQL Injection │ GET / id           │ SQLite: SQLite error: unrecognized   │
+│          │                                     │                    │ token: &quot;&#x27;&quot; &lt;/                        │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r4">Medium  </span> │ Potential Reflected XSS             │ POST / q           │ &quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_c6a8cede27b │
+│          │                                     │                    │ a4ee7&#x27;)&lt;/script&gt;                     │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ <span class="r7">High    </span> │ Potential Error-based SQL Injection │ POST / id          │ SQLite: SQLite error: unrecognized   │
+│          │                                     │                    │ token: &quot;&#x27;&quot; &lt;/                        │
+└──────────┴─────────────────────────────────────┴────────────────────┴──────────────────────────────────────┘
+<span class="r8">XSS: raw reflection only. SQLi: new DB error only. Manual confirmation required.</span>
+</code></pre>
+</body>
+</html>

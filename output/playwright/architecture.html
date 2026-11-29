@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <title>시스템 아키텍처</title><style>
+    *{box-sizing:border-box}body{margin:0;background:#eaf0f5;color:#12283c;font:16px/1.6 'Segoe UI','Malgun Gothic',sans-serif}
+    main{margin:32px auto;max-width:1420px;background:white;padding:32px 40px;border-top:6px solid #16756c}
+    .tag{letter-spacing:2px;color:#16756c;font-size:12px;font-weight:700}h1{font-size:32px;margin:8px 0}p{color:#526278;margin:0 0 24px}
+    pre{font:15px/1.65 Consolas,'Malgun Gothic',monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+    .source pre{white-space:pre-wrap;font-size:15px;line-height:1.7}.source{overflow:auto}.linenos{padding-right:20px;color:#7a8793}
+    </style><main><div class="tag">PYVULNSCAN / PROJECT EVIDENCE</div><h1>시스템 아키텍처</h1><p>구현된 모듈과 데이터 흐름 · Python 3.11+ / requests / BeautifulSoup4 / rich</p><pre>CLI (main.py / pyvulnscan.cli)
+  - argparse: URL, scan selection, delay, timeout, request budget
+  - optional POST submission, custom session headers, CI exit codes
+                         |
+                         v
+Scan orchestrator (runner.py)
+                         |
+                         v
+Requester (core/requester.py)
+  requests.Session -&gt; same-origin redirect checks -&gt; bounded HTTP response
+                         |
+            +------------+-------------+
+            |                          |
+            v                          v
+   Header scanner               Crawler / parser
+   CSP / HSTS                   URL query + HTML form fields
+   Frame protection             GET / optional POST
+   MIME sniffing                Duplicate parameter positions preserved
+   Version banners                     |
+                              +--------+---------+
+                              |                  |
+                              v                  v
+                         XSS scanner        SQLi scanner
+                         Unique marker      Baseline response
+                         Raw reflection     New DB error signature
+                              |                  |
+            +-----------------+------------------+
+            |
+            v
+Report (models.py / reporter/output.py)
+  Rich terminal summary + JSON + escaped, script-free HTML
+  Findings / remediation / evidence / coverage status / limitations
+
+Validation: loopback-only SQLite + HTML fixtures, pytest integration tests
+</pre></main></html>

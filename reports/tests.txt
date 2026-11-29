@@ -1,0 +1,4 @@
+$ python -m pytest -q --junitxml=reports/tests.xml
+
+......................................                                   [100%]
+38 passed in 1.68s

@@ -1,0 +1,33 @@
+{
+  "validated_at_utc": "2026-11-29T18:13:12.898798+00:00",
+  "project": "pyvulnscan-validation-df06",
+  "image": "ghcr.io/digininja/dvwa:latest",
+  "image_id": "sha256:61167ec23fbf861f7d96a7beb4be3612d043d48dbc6b239d4f90d7e8cdff8115",
+  "security": "low",
+  "results": {
+    "xss": {
+      "target": "http://127.0.0.1:4289/vulnerabilities/xss_r/?name=hello",
+      "summary": {
+        "High": 0,
+        "Medium": 2,
+        "Low": 2,
+        "Info": 2
+      },
+      "status": "complete",
+      "requests_sent": 13,
+      "injection_points": 2
+    },
+    "sqli": {
+      "target": "http://127.0.0.1:4289/vulnerabilities/sqli/?id=1&Submit=Submit",
+      "summary": {
+        "High": 1,
+        "Medium": 1,
+        "Low": 2,
+        "Info": 2
+      },
+      "status": "complete",
+      "requests_sent": 19,
+      "injection_points": 3
+    }
+  }
+}

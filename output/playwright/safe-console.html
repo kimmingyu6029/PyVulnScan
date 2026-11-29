@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.r1 {color: #008080; text-decoration-color: #008080; font-weight: bold}
+.r2 {font-style: italic}
+.r3 {font-weight: bold}
+.r4 {color: #7f7f7f; text-decoration-color: #7f7f7f}
+body {
+    color: #000000;
+    background-color: #ffffff;
+}
+</style>
+</head>
+<body>
+    <pre style="font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"><code style="font-family:inherit"><span class="r1">PyVulnScan 1.0 | Authorized web security checks</span>
+Target: http://127.0.0.1:53742/safe?q=hello&amp;id=1
+Status: complete | Requests: 33 | Injection points: 4
+High: 0 | Medium: 0 | Low: 0 | Info: 0
+<span class="r2">             Findings (heuristic checks)              </span>
+┌──────────┬─────────┬────────────────────┬──────────┐
+│<span class="r3"> Severity </span>│<span class="r3"> Finding </span>│<span class="r3"> Method / Parameter </span>│<span class="r3"> Evidence </span>│
+├──────────┼─────────┼────────────────────┼──────────┤
+└──────────┴─────────┴────────────────────┴──────────┘
+<span class="r4">XSS: raw reflection only. SQLi: new DB error only. Manual confirmation required.</span>
+</code></pre>
+</body>
+</html>

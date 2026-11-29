@@ -1,0 +1,132 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+    <title>구조화된 JSON 리포트</title><style>
+    *{box-sizing:border-box}body{margin:0;background:#eaf0f5;color:#12283c;font:16px/1.6 'Segoe UI','Malgun Gothic',sans-serif}
+    main{margin:32px auto;max-width:1420px;background:white;padding:32px 40px;border-top:6px solid #16756c}
+    .tag{letter-spacing:2px;color:#16756c;font-size:12px;font-weight:700}h1{font-size:32px;margin:8px 0}p{color:#526278;margin:0 0 24px}
+    pre{font:15px/1.65 Consolas,'Malgun Gothic',monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+    .source pre{white-space:pre-wrap;font-size:15px;line-height:1.7}.source{overflow:auto}.linenos{padding-right:20px;color:#7a8793}
+    </style><main><div class="tag">PYVULNSCAN / PROJECT EVIDENCE</div><h1>구조화된 JSON 리포트</h1><p>실제 취약 로컬 페이지 GET·POST 스캔 결과</p><pre>{
+  &quot;target&quot;: &quot;http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1&quot;,
+  &quot;scans&quot;: [
+    &quot;headers&quot;,
+    &quot;xss&quot;,
+    &quot;sqli&quot;
+  ],
+  &quot;scan_timestamp&quot;: &quot;2026-11-29T18:13:18.366270+00:00&quot;,
+  &quot;findings&quot;: [
+    {
+      &quot;type&quot;: &quot;Missing Content-Security-Policy&quot;,
+      &quot;severity&quot;: &quot;Medium&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1&quot;,
+      &quot;evidence&quot;: &quot;Content-Security-Policy is absent or empty.&quot;,
+      &quot;remediation&quot;: &quot;허용할 스크립트 출처를 정의한 Content-Security-Policy를 설정하십시오.&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;parameter&quot;: null,
+      &quot;parameter_index&quot;: null,
+      &quot;payload&quot;: null,
+      &quot;confidence&quot;: &quot;configuration&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Missing frame protection&quot;,
+      &quot;severity&quot;: &quot;Low&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1&quot;,
+      &quot;evidence&quot;: &quot;No DENY/SAMEORIGIN X-Frame-Options or CSP frame-ancestors directive.&quot;,
+      &quot;remediation&quot;: &quot;X-Frame-Options: DENY/SAMEORIGIN 또는 CSP frame-ancestors를 설정하십시오.&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;parameter&quot;: null,
+      &quot;parameter_index&quot;: null,
+      &quot;payload&quot;: null,
+      &quot;confidence&quot;: &quot;configuration&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Missing X-Content-Type-Options&quot;,
+      &quot;severity&quot;: &quot;Low&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1&quot;,
+      &quot;evidence&quot;: &quot;X-Content-Type-Options: nosniff is absent.&quot;,
+      &quot;remediation&quot;: &quot;X-Content-Type-Options: nosniff를 설정하십시오.&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;parameter&quot;: null,
+      &quot;parameter_index&quot;: null,
+      &quot;payload&quot;: null,
+      &quot;confidence&quot;: &quot;configuration&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Server version disclosure&quot;,
+      &quot;severity&quot;: &quot;Info&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1&quot;,
+      &quot;evidence&quot;: &quot;Server: PyVulnScan-Lab/1.0 &quot;,
+      &quot;remediation&quot;: &quot;불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;parameter&quot;: null,
+      &quot;parameter_index&quot;: null,
+      &quot;payload&quot;: null,
+      &quot;confidence&quot;: &quot;configuration&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Potential Reflected XSS&quot;,
+      &quot;severity&quot;: &quot;Medium&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable?q=%22%3E%3Cscript%3Ealert%28%27PVS_XSS_55ea5688d50f4397%27%29%3C%2Fscript%3E&amp;id=1&quot;,
+      &quot;evidence&quot;: &quot;\&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_55ea5688d50f4397&#x27;)&lt;/script&gt;&quot;,
+      &quot;remediation&quot;: &quot;출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;parameter&quot;: &quot;q&quot;,
+      &quot;parameter_index&quot;: 0,
+      &quot;payload&quot;: &quot;\&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_55ea5688d50f4397&#x27;)&lt;/script&gt;&quot;,
+      &quot;confidence&quot;: &quot;unescaped-reflection&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Potential Error-based SQL Injection&quot;,
+      &quot;severity&quot;: &quot;High&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1%27&quot;,
+      &quot;evidence&quot;: &quot;SQLite: SQLite error: unrecognized token: \&quot;&#x27;\&quot; &lt;/&quot;,
+      &quot;remediation&quot;: &quot;Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.&quot;,
+      &quot;method&quot;: &quot;GET&quot;,
+      &quot;parameter&quot;: &quot;id&quot;,
+      &quot;parameter_index&quot;: 1,
+      &quot;payload&quot;: &quot;1&#x27;&quot;,
+      &quot;confidence&quot;: &quot;new-error-signature&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Potential Reflected XSS&quot;,
+      &quot;severity&quot;: &quot;Medium&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable&quot;,
+      &quot;evidence&quot;: &quot;\&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_c6a8cede27ba4ee7&#x27;)&lt;/script&gt;&quot;,
+      &quot;remediation&quot;: &quot;출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;parameter&quot;: &quot;q&quot;,
+      &quot;parameter_index&quot;: 0,
+      &quot;payload&quot;: &quot;\&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_c6a8cede27ba4ee7&#x27;)&lt;/script&gt;&quot;,
+      &quot;confidence&quot;: &quot;unescaped-reflection&quot;
+    },
+    {
+      &quot;type&quot;: &quot;Potential Error-based SQL Injection&quot;,
+      &quot;severity&quot;: &quot;High&quot;,
+      &quot;url&quot;: &quot;http://127.0.0.1:53742/vulnerable&quot;,
+      &quot;evidence&quot;: &quot;SQLite: SQLite error: unrecognized token: \&quot;&#x27;\&quot; &lt;/&quot;,
+      &quot;remediation&quot;: &quot;Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.&quot;,
+      &quot;method&quot;: &quot;POST&quot;,
+      &quot;parameter&quot;: &quot;id&quot;,
+      &quot;parameter_index&quot;: 1,
+      &quot;payload&quot;: &quot;1&#x27;&quot;,
+      &quot;confidence&quot;: &quot;new-error-signature&quot;
+    }
+  ],
+  &quot;warnings&quot;: [],
+  &quot;requests_sent&quot;: 23,
+  &quot;injection_points&quot;: 4,
+  &quot;status&quot;: &quot;complete&quot;,
+  &quot;schema_version&quot;: &quot;1.0&quot;,
+  &quot;summary&quot;: {
+    &quot;High&quot;: 2,
+    &quot;Medium&quot;: 3,
+    &quot;Low&quot;: 2,
+    &quot;Info&quot;: 1
+  },
+  &quot;limitations&quot;: [
+    &quot;XSS results identify unescaped HTML reflection; browser execution is not verified.&quot;,
+    &quot;SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.&quot;,
+    &quot;Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.&quot;
+  ]
+}</pre></main></html>

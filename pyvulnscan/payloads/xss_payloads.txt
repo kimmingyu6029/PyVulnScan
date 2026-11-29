@@ -1,0 +1,3 @@
+"><script>alert('PVS_XSS_{marker}')</script>
+'><svg onload=alert('PVS_XSS_{marker}')>
+<img src=x onerror=alert('PVS_XSS_{marker}')>

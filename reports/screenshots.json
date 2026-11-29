@@ -1,0 +1,74 @@
+[
+  {
+    "file": "01-vulnerable-report.png",
+    "width": 1440,
+    "height": 1895,
+    "sha256": "4936c2e2deba3ee6a78965a5ce7cbf057ab8a07fc1b432f02a50a30cab6825b5"
+  },
+  {
+    "file": "02-safe-report.png",
+    "width": 1440,
+    "height": 1100,
+    "sha256": "935f97c9f35aee4437e2483fd4c78ed851f9bc865051e8b6a564d6c5ad45137e"
+  },
+  {
+    "file": "03-cli-result.png",
+    "width": 1440,
+    "height": 1100,
+    "sha256": "839f8ab167685b47d9ccb765edbb1b8e25e97200b5175e4e148c72aa82062cf7"
+  },
+  {
+    "file": "04-architecture.png",
+    "width": 1440,
+    "height": 1111,
+    "sha256": "459fc8df6789857a3b41dcd1bcfa3c89fbebf868d92d169e4383f5f465e7a2f6"
+  },
+  {
+    "file": "05-xss-code.png",
+    "width": 1440,
+    "height": 1100,
+    "sha256": "e11861e9d726bba2a4d1cc843516dc27ec880c4d87699965df1d0fd72c441aaf"
+  },
+  {
+    "file": "06-sqli-code.png",
+    "width": 1440,
+    "height": 1264,
+    "sha256": "6adc0d5da13a92159d72cd71c555a573f3b536fe8f295382007693c97813dc89"
+  },
+  {
+    "file": "07-crawler-code.png",
+    "width": 1440,
+    "height": 2973,
+    "sha256": "1a82dab53729b21dbbca1fdaea4baddf437133a8c8d357d010f63595a5cf4b5e"
+  },
+  {
+    "file": "08-requester-code.png",
+    "width": 1440,
+    "height": 2973,
+    "sha256": "ce1d6237c359f70fda9aa14cf2baec11686b5478d3174d3860b700d1f39584bb"
+  },
+  {
+    "file": "09-tests.png",
+    "width": 1440,
+    "height": 1100,
+    "sha256": "28f90e0a39e555ebbc7989806dd341a91dd1dd36246f43713483970feb1d9773"
+  },
+  {
+    "file": "10-json-report.png",
+    "width": 1440,
+    "height": 3314,
+    "sha256": "7dd920496919bdbc97cfea515329fa801c4ae2a488b0d2659fd6937f68e9ccc9"
+  },
+  {
+    "file": "11-dvwa-xss.png",
+    "width": 1440,
+    "height": 1603,
+    "sha256": "a369fdf7d130fbd2c6b428a1a51b5c4741ae16dddd1723ed489125eedc66874b"
+  },
+  {
+    "file": "12-dvwa-sqli.png",
+    "width": 1440,
+    "height": 1630,
+    "sha256": "eafd31681b62a41ce85eea8aca8a4894b4804487071f11e30d003cd6a27a358b"
+  }
+]

@@ -1,0 +1,32 @@
+PyVulnScan 1.0 | Authorized web security checks
+Target: http://127.0.0.1:53742/vulnerable?q=hello&id=1
+Status: complete | Requests: 23 | Injection points: 4
+High: 2 | Medium: 3 | Low: 2 | Info: 1
+                                         Findings (heuristic checks)                                          
+┌──────────┬─────────────────────────────────────┬────────────────────┬──────────────────────────────────────┐
+│ Severity │ Finding                             │ Method / Parameter │ Evidence                             │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Medium   │ Missing Content-Security-Policy     │ GET / -            │ Content-Security-Policy is absent or │
+│          │                                     │                    │ empty.                               │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Low      │ Missing frame protection            │ GET / -            │ No DENY/SAMEORIGIN X-Frame-Options   │
+│          │                                     │                    │ or CSP frame-ancestors directive.    │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Low      │ Missing X-Content-Type-Options      │ GET / -            │ X-Content-Type-Options: nosniff is   │
+│          │                                     │                    │ absent.                              │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Info     │ Server version disclosure           │ GET / -            │ Server: PyVulnScan-Lab/1.0           │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Medium   │ Potential Reflected XSS             │ GET / q            │ "><script>alert('PVS_XSS_55ea5688d50 │
+│          │                                     │                    │ f4397')</script>                     │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ High     │ Potential Error-based SQL Injection │ GET / id           │ SQLite: SQLite error: unrecognized   │
+│          │                                     │                    │ token: "'" </                        │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Medium   │ Potential Reflected XSS             │ POST / q           │ "><script>alert('PVS_XSS_c6a8cede27b │
+│          │                                     │                    │ a4ee7')</script>                     │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ High     │ Potential Error-based SQL Injection │ POST / id          │ SQLite: SQLite error: unrecognized   │
+│          │                                     │                    │ token: "'" </                        │
+└──────────┴─────────────────────────────────────┴────────────────────┴──────────────────────────────────────┘
+XSS: raw reflection only. SQLi: new DB error only. Manual confirmation required.

@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <title>PyVulnScan · Scan report</title><style>
+    *{box-sizing:border-box}body{font:15px/1.6 'Segoe UI','Malgun Gothic',sans-serif;background:#f2f5f9;color:#142238;margin:0}
+    main{max-width:1280px;margin:auto;padding:48px 36px}header{border-top:5px solid #16756c;padding:26px 0}
+    .eyebrow{color:#16756c;font-size:12px;letter-spacing:2px;font-weight:700}h1{font-size:40px;margin:8px 0}
+    h2{font-size:20px}p{margin:6px 0}small{color:#526278}code,small{overflow-wrap:anywhere}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+    .card{background:white;border:1px solid #dae1e9;padding:18px 22px;border-radius:8px}.card strong{display:block;font-size:36px}
+    table{width:100%;border-collapse:collapse;background:white}th{text-align:left;background:#172b42;color:white}
+    td,th{padding:18px;vertical-align:top;border-bottom:1px solid #dde4ec}td:first-child{width:100px}td:nth-child(2){width:39%}
+    code{font:13px/1.6 Consolas,monospace;color:#993447;white-space:pre-wrap}.severity{font-size:12px;font-weight:bold;padding:4px 8px;border-radius:4px;background:#eaf0f5}
+    .High{color:#a12637;background:#ffe8eb}.Medium{color:#8a5700;background:#fff1cf}.Low{color:#096e77}.Info{color:#34539b}
+    .note{padding:20px 24px;background:#e6eef5;margin-top:24px;border-left:4px solid #52728e}li{margin:6px 0}
+    @media(max-width:700px){main{padding:20px 12px}.cards{grid-template-columns:repeat(2,1fr)}td,th{padding:8px}h1{font-size:30px}}
+    </style><main><header><div class="eyebrow">PYTHON · WEB SECURITY · LOCAL VALIDATION</div>
+    <h1>PyVulnScan / Scan report</h1><p>http://127.0.0.1:4289/vulnerabilities/sqli/?id=1&amp;Submit=Submit</p><small>UTC 2026-11-29T18:13:14.362422+00:00</small>
+    <p>Status: <b>complete</b> · Requests: 19 · Injection points: 3</p>
+    </header><div class="cards"><div class="card"><small>High</small><strong>1</strong></div><div class="card"><small>Medium</small><strong>1</strong></div><div class="card"><small>Low</small><strong>2</strong></div><div class="card"><small>Info</small><strong>2</strong></div></div><h2>탐지 결과 / Findings</h2>
+    <table><thead><tr><th>Severity</th><th>Check / Target</th><th>Evidence / Remediation</th></tr></thead><tbody><tr><td><span class="severity Medium">Medium</span></td>
+        <td><b>Missing Content-Security-Policy</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:4289/vulnerabilities/sqli/?id=1&amp;Submit=Submit</small></td><td><code>Content-Security-Policy is absent or empty.</code><p>허용할 스크립트 출처를 정의한 Content-Security-Policy를 설정하십시오.</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Low">Low</span></td>
+        <td><b>Missing frame protection</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:4289/vulnerabilities/sqli/?id=1&amp;Submit=Submit</small></td><td><code>No DENY/SAMEORIGIN X-Frame-Options or CSP frame-ancestors directive.</code><p>X-Frame-Options: DENY/SAMEORIGIN 또는 CSP frame-ancestors를 설정하십시오.</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Low">Low</span></td>
+        <td><b>Missing X-Content-Type-Options</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:4289/vulnerabilities/sqli/?id=1&amp;Submit=Submit</small></td><td><code>X-Content-Type-Options: nosniff is absent.</code><p>X-Content-Type-Options: nosniff를 설정하십시오.</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Info">Info</span></td>
+        <td><b>Server version disclosure</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:4289/vulnerabilities/sqli/?id=1&amp;Submit=Submit</small></td><td><code>Server: Apache/2.4.69 (Debian)</code><p>불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Info">Info</span></td>
+        <td><b>Server version disclosure</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:4289/vulnerabilities/sqli/?id=1&amp;Submit=Submit</small></td><td><code>X-Powered-By: PHP/8.5.12</code><p>불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity High">High</span></td>
+        <td><b>Potential Error-based SQL Injection</b><p>GET · id · index 0</p>
+        <small>http://127.0.0.1:4289/vulnerabilities/sqli/?id=1%27&amp;Submit=Submit</small></td><td><code>MySQL: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near &#x27;&#x27;1&#x27;&#x27;&#x27; at line 1 in /var/www/html/vulnerabilities/sqli/sourc</code><p>Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.</p>
+        <small>Confidence: new-error-signature</small></td></tr></tbody></table>
+    <div class="note"><b>범위 및 해석</b><ul><li>XSS results identify unescaped HTML reflection; browser execution is not verified.</li><li>SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.</li><li>Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.</li></ul></div></main></html>

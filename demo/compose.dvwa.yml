@@ -1,0 +1,22 @@
+# Local validation only. Official DVWA image + isolated disposable MariaDB.
+# Source: https://github.com/digininja/DVWA/blob/master/compose.yml
+services:
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    environment:
+      DB_SERVER: db
+      DEFAULT_SECURITY_LEVEL: low
+      DISABLE_AUTHENTICATION: '1'
+    depends_on:
+      - db
+    ports:
+      - '127.0.0.1:4289:80'
+    restart: 'no'
+  db:
+    image: mariadb:10
+    environment:
+      MYSQL_ROOT_PASSWORD: dvwa-local-lab
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: p@ssw0rd
+    restart: 'no'
