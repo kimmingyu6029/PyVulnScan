@@ -3,7 +3,8 @@ from urllib.parse import parse_qsl, urlsplit
 from pyvulnscan.core.crawler import discover
 from pyvulnscan.core.requester import Requester, RequestLimit, ScanError
 from pyvulnscan.models import ScanReport
-from pyvulnscan.scanners import header_scanner, sqli_scanner, xss_scanner
+from pyvulnscan.scanners import (cookie_scanner, exposure_scanner, header_scanner,
+                                   sqli_scanner, tls_scanner, xss_scanner)
 
 
 def run_scan(target, scans, *, include_post=False, max_points=30, **client_options):
@@ -31,6 +32,18 @@ def run_scan(target, scans, *, include_post=False, max_points=30, **client_optio
             report.status = "partial"
         if "headers" in scans:
             report.findings.extend(header_scanner.scan(response))
+        if "cookies" in scans:
+            report.findings.extend(cookie_scanner.scan(response))
+        if "tls" in scans:
+            report.findings.extend(tls_scanner.scan(client.target, timeout=client.timeout))
+        if "exposure" in scans:
+            try:
+                report.findings.extend(exposure_scanner.scan(client))
+            except RequestLimit:
+                raise
+            except ScanError as exc:
+                report.status = "partial"
+                report.warn(f"exposure: {exc}")
         if any(name in scans for name in ("xss", "sqli")):
             points, warnings = discover(response, client, include_post=include_post, max_points=max_points)
             report.injection_points = len(points)

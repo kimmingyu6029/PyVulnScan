@@ -1,6 +1,6 @@
 # PyVulnScan
 
-Python CLI 기반 단일 페이지 웹 취약점 점검 도구입니다. URL 쿼리와 HTML 폼을 수집하고 보안 헤더, 반사형 XSS 후보, 에러 기반 SQL Injection 후보를 점검합니다. 로컬 취약·방어 서버와 Docker DVWA에서 실제 검증했습니다.
+Python CLI 기반 단일 페이지 웹 취약점 점검 도구입니다. URL 쿼리와 HTML 폼을 수집하고 보안 헤더, TLS 인증서, 쿠키 플래그, security.txt/robots.txt, 반사형 XSS 후보, 에러 기반 SQL Injection 후보를 점검합니다. 로컬 취약·방어 서버와 Docker DVWA에서 실제 검증했습니다.
 
 ## 빠른 시작 (Windows PowerShell)
 
@@ -33,7 +33,7 @@ python -m venv .venv
 | 옵션 | 동작 / 기본값 |
 | --- | --- |
 | `-u`, `--url` | 권한을 가진 HTTP(S) 대상 URL, 필수 |
-| `--scan all` | 전체 점검. `headers`, `xss`, `sqli`를 공백으로 조합 가능 |
+| `--scan all` | 전체 점검. `headers`, `tls`, `cookies`, `exposure`, `xss`, `sqli`를 공백으로 조합 가능 |
 | `--include-post` | POST 폼 점검 활성화. 기본은 GET만 제출 |
 | `--delay` | 요청 시작 간 최소 간격, 기본 0.2초 |
 | `--timeout` | 연결·읽기 타임아웃과 응답 읽기 기한 검사, 기본 5초 |
@@ -57,6 +57,10 @@ python -m venv .venv
 ## 점검 방식
 
 - **헤더:** CSP 누락, HTTPS에서 HSTS 누락, 프레임 방어 미설정, `nosniff` 누락, `Server`/`X-Powered-By`의 구체적 버전을 확인합니다. 유효한 CSP `frame-ancestors`가 있으면 X-Frame-Options 누락을 별도 보고하지 않습니다. 정책의 전체 보안 강도를 평가하지는 않습니다.
+- **TLS:** 대상 출처에 검증된 TLS 핸드셰이크를 1회 수행해 인증서 검증 실패, 만료·만료 임박(30일/14일), 구버전 프로토콜(TLS 1.1 이하)을 확인합니다. HTTP 대상은 평문 전송으로 보고하며, 범위 밖인 443 포트를 따로 탐색하지 않습니다.
+- **쿠키:** 첫 응답의 `Set-Cookie`에서 Secure, HttpOnly, SameSite 누락과 `SameSite=None`인데 Secure가 없는 경우를 확인합니다. 로그인 후에만 생기는 쿠키는 별도 확인이 필요합니다.
+- **노출 파일:** 같은 출처의 `/.well-known/security.txt`(RFC 9116 Contact 필드)와 `/robots.txt`(민감해 보이는 Disallow 경로)를 요청 예산 안에서 확인합니다.
+- **점수:** 보고서에 위험도별 차감(High 15, Medium 8, Low 4)으로 계산한 0~100 휴리스틱 점수(`score`)가 포함됩니다. 보안 등급이 아니라 결과 요약용 지표입니다.
 - **XSS:** 고유 마커를 포함한 페이로드 원문이 HTML 응답에 반사되는지 확인합니다. 실행 컨텍스트와 브라우저 실행은 검증하지 않아 `Potential Reflected XSS`, Medium으로 보고합니다.
 - **SQLi:** 원래 값의 기준 응답과 주입 응답을 비교합니다. 기준 응답에 없었던 MySQL·PostgreSQL·MSSQL·Oracle·SQLite 오류 시그니처가 나타나면 `Potential Error-based SQL Injection`, High로 보고합니다. DB 접근 성공이나 실제 악용 가능성을 증명하는 결과는 아닙니다.
 - **폼:** input·textarea·select, 중복 이름, 선택 값, 체크된 checkbox/radio를 처리합니다. hidden 값과 첫 번째 이름 있는 submit 버튼 값은 유지하되 주입하지 않습니다. password·file·disabled 필드와 지원하지 않는 폼 인코딩은 제외합니다. URL과 폼에서 같은 취약점 후보를 찾으면 결과를 중복 제거합니다.
@@ -105,7 +109,7 @@ pyvulnscan/
   models.py               결과 모델·위험도 집계
   core/requester.py       세션·요청 제한·출처 제한
   core/crawler.py         URL·폼 수집
-  scanners/               헤더·XSS·SQLi 점검
+  scanners/               헤더·TLS·쿠키·노출 파일·XSS·SQLi 점검
   payloads/               XSS·SQLi 텍스트 벡터
   reporter/output.py      터미널·JSON·HTML
 demo/server.py            SQLite 기반 로컬 취약·방어 서버
@@ -121,4 +125,4 @@ tools/                    결과 및 사진 재현 도구
 
 JSON과 HTML에 URL·주입 값·증거가 저장되므로 쿼리 및 hidden 필드에 민감정보가 있는 환경의 보고서는 공유 전에 확인하십시오. HTML 보고서는 증거를 이스케이프하고 스크립트를 차단합니다. 요청 취소 시 부분 리포트 저장은 지원하지 않습니다.
 
-현재 실제 검증 환경은 Windows 11 / Python 3.14.3이며, 자동 테스트 38개와 Docker DVWA low 단계의 XSS·SQLi 탐지를 확인했습니다. Python 3.11·3.14용 GitHub Actions 설정도 포함되어 있습니다. 원격 CI 및 Juice Shop 검증은 실행하지 않았습니다.
+현재 실제 검증 환경은 Windows 11 / Python 3.14.3이며, 자동 테스트 45개와 Docker DVWA low 단계의 XSS·SQLi 탐지를 확인했습니다. Python 3.11·3.14용 GitHub Actions 설정도 포함되어 있습니다. 원격 CI 및 Juice Shop 검증은 실행하지 않았습니다.
