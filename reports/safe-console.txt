@@ -1,10 +1,14 @@
 PyVulnScan 1.0 | Authorized web security checks
-Target: http://127.0.0.1:53742/safe?q=hello&id=1
-Status: complete | Requests: 33 | Injection points: 4
-High: 0 | Medium: 0 | Low: 0 | Info: 0
-             Findings (heuristic checks)              
-┌──────────┬─────────┬────────────────────┬──────────┐
-│ Severity │ Finding │ Method / Parameter │ Evidence │
-├──────────┼─────────┼────────────────────┼──────────┤
-└──────────┴─────────┴────────────────────┴──────────┘
+Target: http://127.0.0.1:33641/safe?q=hello&id=1
+Status: complete | Requests: 35 | Injection points: 4
+High: 0 | Medium: 1 | Low: 0 | Info: 1 | Score: 92/100
+                                         Findings (heuristic checks)                                          
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Severity ┃ Finding               ┃ Method / Parameter ┃ Evidence                                           ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Medium   │ Cleartext HTTP target │ GET / -            │ Target URL uses plain HTTP; traffic is not         │
+│          │                       │                    │ encrypted in transit.                              │
+├──────────┼───────────────────────┼────────────────────┼────────────────────────────────────────────────────┤
+│ Info     │ No security.txt       │ GET / -            │ /.well-known/security.txt not found (HTTP 404).    │
+└──────────┴───────────────────────┴────────────────────┴────────────────────────────────────────────────────┘
 XSS: raw reflection only. SQLi: new DB error only. Manual confirmation required.

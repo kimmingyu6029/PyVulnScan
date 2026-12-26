@@ -1,16 +1,19 @@
 {
-  "target": "http://127.0.0.1:53742/vulnerable?q=hello&id=1",
+  "target": "http://127.0.0.1:33641/vulnerable?q=hello&id=1",
   "scans": [
     "headers",
+    "tls",
+    "cookies",
+    "exposure",
     "xss",
     "sqli"
   ],
-  "scan_timestamp": "2026-11-29T18:13:18.366270+00:00",
+  "scan_timestamp": "2026-12-26T23:49:19.070375+00:00",
   "findings": [
     {
       "type": "Missing Content-Security-Policy",
       "severity": "Medium",
-      "url": "http://127.0.0.1:53742/vulnerable?q=hello&id=1",
+      "url": "http://127.0.0.1:33641/vulnerable?q=hello&id=1",
       "evidence": "Content-Security-Policy is absent or empty.",
       "remediation": "허용할 스크립트 출처를 정의한 Content-Security-Policy를 설정하십시오.",
       "method": "GET",
@@ -22,7 +25,7 @@
     {
       "type": "Missing frame protection",
       "severity": "Low",
-      "url": "http://127.0.0.1:53742/vulnerable?q=hello&id=1",
+      "url": "http://127.0.0.1:33641/vulnerable?q=hello&id=1",
       "evidence": "No DENY/SAMEORIGIN X-Frame-Options or CSP frame-ancestors directive.",
       "remediation": "X-Frame-Options: DENY/SAMEORIGIN 또는 CSP frame-ancestors를 설정하십시오.",
       "method": "GET",
@@ -34,7 +37,7 @@
     {
       "type": "Missing X-Content-Type-Options",
       "severity": "Low",
-      "url": "http://127.0.0.1:53742/vulnerable?q=hello&id=1",
+      "url": "http://127.0.0.1:33641/vulnerable?q=hello&id=1",
       "evidence": "X-Content-Type-Options: nosniff is absent.",
       "remediation": "X-Content-Type-Options: nosniff를 설정하십시오.",
       "method": "GET",
@@ -46,9 +49,33 @@
     {
       "type": "Server version disclosure",
       "severity": "Info",
-      "url": "http://127.0.0.1:53742/vulnerable?q=hello&id=1",
-      "evidence": "Server: PyVulnScan-Lab/1.0 ",
+      "url": "http://127.0.0.1:33641/vulnerable?q=hello&id=1",
+      "evidence": "Server: PyVulnScan-Lab/1.0",
       "remediation": "불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "Cleartext HTTP target",
+      "severity": "Medium",
+      "url": "http://127.0.0.1:33641/vulnerable?q=hello&id=1",
+      "evidence": "Target URL uses plain HTTP; traffic is not encrypted in transit.",
+      "remediation": "HTTPS를 제공하고 HTTP 요청을 HTTPS로 리다이렉트한 뒤 HSTS를 설정하십시오. (CWE-319)",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "No security.txt",
+      "severity": "Info",
+      "url": "http://127.0.0.1:33641/.well-known/security.txt",
+      "evidence": "/.well-known/security.txt not found (HTTP 404).",
+      "remediation": "취약점 신고 창구로 RFC 9116 security.txt 게시를 검토하십시오.",
       "method": "GET",
       "parameter": null,
       "parameter_index": null,
@@ -58,19 +85,19 @@
     {
       "type": "Potential Reflected XSS",
       "severity": "Medium",
-      "url": "http://127.0.0.1:53742/vulnerable?q=%22%3E%3Cscript%3Ealert%28%27PVS_XSS_55ea5688d50f4397%27%29%3C%2Fscript%3E&id=1",
-      "evidence": "\"><script>alert('PVS_XSS_55ea5688d50f4397')</script>",
+      "url": "http://127.0.0.1:33641/vulnerable?q=%22%3E%3Cscript%3Ealert%28%27PVS_XSS_3f4b2ee7d442426f%27%29%3C%2Fscript%3E&id=1",
+      "evidence": "\"><script>alert('PVS_XSS_3f4b2ee7d442426f')</script>",
       "remediation": "출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.",
       "method": "GET",
       "parameter": "q",
       "parameter_index": 0,
-      "payload": "\"><script>alert('PVS_XSS_55ea5688d50f4397')</script>",
+      "payload": "\"><script>alert('PVS_XSS_3f4b2ee7d442426f')</script>",
       "confidence": "unescaped-reflection"
     },
     {
       "type": "Potential Error-based SQL Injection",
       "severity": "High",
-      "url": "http://127.0.0.1:53742/vulnerable?q=hello&id=1%27",
+      "url": "http://127.0.0.1:33641/vulnerable?q=hello&id=1%27",
       "evidence": "SQLite: SQLite error: unrecognized token: \"'\" </",
       "remediation": "Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.",
       "method": "GET",
@@ -82,19 +109,19 @@
     {
       "type": "Potential Reflected XSS",
       "severity": "Medium",
-      "url": "http://127.0.0.1:53742/vulnerable",
-      "evidence": "\"><script>alert('PVS_XSS_c6a8cede27ba4ee7')</script>",
+      "url": "http://127.0.0.1:33641/vulnerable",
+      "evidence": "\"><script>alert('PVS_XSS_4185759fab1f4288')</script>",
       "remediation": "출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.",
       "method": "POST",
       "parameter": "q",
       "parameter_index": 0,
-      "payload": "\"><script>alert('PVS_XSS_c6a8cede27ba4ee7')</script>",
+      "payload": "\"><script>alert('PVS_XSS_4185759fab1f4288')</script>",
       "confidence": "unescaped-reflection"
     },
     {
       "type": "Potential Error-based SQL Injection",
       "severity": "High",
-      "url": "http://127.0.0.1:53742/vulnerable",
+      "url": "http://127.0.0.1:33641/vulnerable",
       "evidence": "SQLite: SQLite error: unrecognized token: \"'\" </",
       "remediation": "Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.",
       "method": "POST",
@@ -105,19 +132,21 @@
     }
   ],
   "warnings": [],
-  "requests_sent": 23,
+  "requests_sent": 25,
   "injection_points": 4,
   "status": "complete",
   "schema_version": "1.0",
+  "score": 30,
   "summary": {
     "High": 2,
-    "Medium": 3,
+    "Medium": 4,
     "Low": 2,
-    "Info": 1
+    "Info": 2
   },
   "limitations": [
     "XSS results identify unescaped HTML reflection; browser execution is not verified.",
     "SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.",
-    "Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks."
+    "Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.",
+    "TLS, cookie and exposure checks cover the target origin and initial response only; the score is a heuristic summary, not a security rating."
   ]
 }

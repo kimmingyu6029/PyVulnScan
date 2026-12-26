@@ -1,26 +1,56 @@
 {
-  "target": "http://127.0.0.1:53742/safe?q=hello&id=1",
+  "target": "http://127.0.0.1:33641/safe?q=hello&id=1",
   "scans": [
     "headers",
+    "tls",
+    "cookies",
+    "exposure",
     "xss",
     "sqli"
   ],
-  "scan_timestamp": "2026-11-29T18:13:19.169624+00:00",
-  "findings": [],
+  "scan_timestamp": "2026-12-26T23:49:19.643241+00:00",
+  "findings": [
+    {
+      "type": "Cleartext HTTP target",
+      "severity": "Medium",
+      "url": "http://127.0.0.1:33641/safe?q=hello&id=1",
+      "evidence": "Target URL uses plain HTTP; traffic is not encrypted in transit.",
+      "remediation": "HTTPS를 제공하고 HTTP 요청을 HTTPS로 리다이렉트한 뒤 HSTS를 설정하십시오. (CWE-319)",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    },
+    {
+      "type": "No security.txt",
+      "severity": "Info",
+      "url": "http://127.0.0.1:33641/.well-known/security.txt",
+      "evidence": "/.well-known/security.txt not found (HTTP 404).",
+      "remediation": "취약점 신고 창구로 RFC 9116 security.txt 게시를 검토하십시오.",
+      "method": "GET",
+      "parameter": null,
+      "parameter_index": null,
+      "payload": null,
+      "confidence": "configuration"
+    }
+  ],
   "warnings": [],
-  "requests_sent": 33,
+  "requests_sent": 35,
   "injection_points": 4,
   "status": "complete",
   "schema_version": "1.0",
+  "score": 92,
   "summary": {
     "High": 0,
-    "Medium": 0,
+    "Medium": 1,
     "Low": 0,
-    "Info": 0
+    "Info": 1
   },
   "limitations": [
     "XSS results identify unescaped HTML reflection; browser execution is not verified.",
     "SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.",
-    "Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks."
+    "Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.",
+    "TLS, cookie and exposure checks cover the target origin and initial response only; the score is a heuristic summary, not a security rating."
   ]
 }

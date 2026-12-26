@@ -15,8 +15,14 @@
     .note{padding:20px 24px;background:#e6eef5;margin-top:24px;border-left:4px solid #52728e}li{margin:6px 0}
     @media(max-width:700px){main{padding:20px 12px}.cards{grid-template-columns:repeat(2,1fr)}td,th{padding:8px}h1{font-size:30px}}
     </style><main><header><div class="eyebrow">PYTHON · WEB SECURITY · LOCAL VALIDATION</div>
-    <h1>PyVulnScan / Scan report</h1><p>http://127.0.0.1:53742/safe?q=hello&amp;id=1</p><small>UTC 2026-11-29T18:13:19.169624+00:00</small>
-    <p>Status: <b>complete</b> · Requests: 33 · Injection points: 4</p>
-    </header><div class="cards"><div class="card"><small>High</small><strong>0</strong></div><div class="card"><small>Medium</small><strong>0</strong></div><div class="card"><small>Low</small><strong>0</strong></div><div class="card"><small>Info</small><strong>0</strong></div></div><h2>탐지 결과 / Findings</h2>
-    <table><thead><tr><th>Severity</th><th>Check / Target</th><th>Evidence / Remediation</th></tr></thead><tbody><tr><td colspan="3">No findings detected by the selected checks.</td></tr></tbody></table>
-    <div class="note"><b>범위 및 해석</b><ul><li>XSS results identify unescaped HTML reflection; browser execution is not verified.</li><li>SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.</li><li>Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.</li></ul></div></main></html>
+    <h1>PyVulnScan / Scan report</h1><p>http://127.0.0.1:33641/safe?q=hello&amp;id=1</p><small>UTC 2026-12-26T23:49:19.643241+00:00</small>
+    <p>Status: <b>complete</b> · Requests: 35 · Injection points: 4 · Score: 92/100</p>
+    </header><div class="cards"><div class="card"><small>High</small><strong>0</strong></div><div class="card"><small>Medium</small><strong>1</strong></div><div class="card"><small>Low</small><strong>0</strong></div><div class="card"><small>Info</small><strong>1</strong></div></div><h2>탐지 결과 / Findings</h2>
+    <table><thead><tr><th>Severity</th><th>Check / Target</th><th>Evidence / Remediation</th></tr></thead><tbody><tr><td><span class="severity Medium">Medium</span></td>
+        <td><b>Cleartext HTTP target</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:33641/safe?q=hello&amp;id=1</small></td><td><code>Target URL uses plain HTTP; traffic is not encrypted in transit.</code><p>HTTPS를 제공하고 HTTP 요청을 HTTPS로 리다이렉트한 뒤 HSTS를 설정하십시오. (CWE-319)</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Info">Info</span></td>
+        <td><b>No security.txt</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:33641/.well-known/security.txt</small></td><td><code>/.well-known/security.txt not found (HTTP 404).</code><p>취약점 신고 창구로 RFC 9116 security.txt 게시를 검토하십시오.</p>
+        <small>Confidence: configuration</small></td></tr></tbody></table>
+    <div class="note"><b>범위 및 해석</b><ul><li>XSS results identify unescaped HTML reflection; browser execution is not verified.</li><li>SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.</li><li>Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.</li><li>TLS, cookie and exposure checks cover the target origin and initial response only; the score is a heuristic summary, not a security rating.</li></ul></div></main></html>
