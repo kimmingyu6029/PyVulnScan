@@ -19,7 +19,7 @@ def print_report(report, *, console_html=None):
     console.print(Text(f"Target: {report.target}"))
     console.print(Text(f"Status: {report.status} | Requests: {report.requests_sent} | Injection points: {report.injection_points}"))
     counts = report.to_dict()["summary"]
-    console.print(Text(" | ".join(f"{name}: {count}" for name, count in counts.items())))
+    console.print(Text(" | ".join(f"{name}: {count}" for name, count in counts.items()) + f" | Score: {report.score}/100"))
     table = Table(title="Findings (heuristic checks)", show_lines=True)
     for label in ("Severity", "Finding", "Method / Parameter", "Evidence"):
         table.add_column(label, overflow="fold")
@@ -68,7 +68,7 @@ def write_html(report, path):
     @media(max-width:700px){main{padding:20px 12px}.cards{grid-template-columns:repeat(2,1fr)}td,th{padding:8px}h1{font-size:30px}}
     </style><main><header><div class="eyebrow">PYTHON · WEB SECURITY · LOCAL VALIDATION</div>
     <h1>PyVulnScan / Scan report</h1><p>''' + esc(report.target) + '''</p><small>UTC ''' + esc(report.scan_timestamp) + '''</small>
-    <p>Status: <b>''' + esc(report.status) + '''</b> · Requests: ''' + str(report.requests_sent) + ''' · Injection points: ''' + str(report.injection_points) + '''</p>
+    <p>Status: <b>''' + esc(report.status) + '''</b> · Requests: ''' + str(report.requests_sent) + ''' · Injection points: ''' + str(report.injection_points) + ''' · Score: ''' + str(report.score) + '''/100</p>
     </header><div class="cards">''' + cards + '''</div><h2>탐지 결과 / Findings</h2>
     <table><thead><tr><th>Severity</th><th>Check / Target</th><th>Evidence / Remediation</th></tr></thead><tbody>''' + (rows or '<tr><td colspan="3">No findings detected by the selected checks.</td></tr>') + '''</tbody></table>
     <div class="note"><b>범위 및 해석</b><ul>''' + limits + '''</ul></div>''' + (

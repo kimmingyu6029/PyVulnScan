@@ -32,7 +32,7 @@ def positive_int(value):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="PyVulnScan - authorized single-page HTTP security checks")
     parser.add_argument("-u", "--url", required=True, help="HTTP(S) target you are authorized to test")
-    parser.add_argument("--scan", nargs="+", choices=["all", "headers", "xss", "sqli"], default=["all"])
+    parser.add_argument("--scan", nargs="+", choices=["all", "headers", "tls", "cookies", "exposure", "xss", "sqli"], default=["all"])
     parser.add_argument("-o", "--output", default="report.json", help="JSON report path (default: report.json)")
     parser.add_argument("--html", help="optional escaped HTML report path")
     parser.add_argument("--console-html", help="save the actual Rich console transcript as HTML")
@@ -63,7 +63,7 @@ def main(argv=None):
         except UnicodeEncodeError:
             parser.error("--header values must be Latin-1 encodable")
         headers[name] = value
-    scans = ["headers", "xss", "sqli"] if "all" in args.scan else list(dict.fromkeys(args.scan))
+    scans = ["headers", "tls", "cookies", "exposure", "xss", "sqli"] if "all" in args.scan else list(dict.fromkeys(args.scan))
     try:
         report = run_scan(target, scans, include_post=args.include_post, max_points=args.max_points,
                           delay=args.delay, timeout=args.timeout, max_requests=args.max_requests,
