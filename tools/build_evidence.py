@@ -63,7 +63,10 @@ def main():
                 print(process.stdout + process.stderr)
                 raise SystemExit(process.returncode)
             results[route] = json.loads((reports / f"{route}.json").read_text(encoding="utf-8"))
-    assert results["safe"]["findings"] == []
+    # The loopback lab is plain HTTP without security.txt, so the config
+    # scanners report those two; header/XSS/SQLi checks must stay clean.
+    assert {f["type"] for f in results["safe"]["findings"]} == {
+        "Cleartext HTTP target", "No security.txt"}
     assert {f["type"] for f in results["vulnerable"]["findings"]} >= {
         "Potential Reflected XSS", "Potential Error-based SQL Injection"}
     for filename, title, subtitle in (
@@ -87,27 +90,31 @@ Scan orchestrator (runner.py)
 Requester (core/requester.py)
   requests.Session -> same-origin redirect checks -> bounded HTTP response
                          |
-            +------------+-------------+
-            |                          |
-            v                          v
-   Header scanner               Crawler / parser
-   CSP / HSTS                   URL query + HTML form fields
-   Frame protection             GET / optional POST
-   MIME sniffing                Duplicate parameter positions preserved
-   Version banners                     |
-                              +--------+---------+
-                              |                  |
-                              v                  v
-                         XSS scanner        SQLi scanner
-                         Unique marker      Baseline response
-                         Raw reflection     New DB error signature
-                              |                  |
-            +-----------------+------------------+
+            +------------+-------------+-------------+
+            |                          |             |
+            v                          v             v
+   Header scanner               Crawler / parser   Config scanners
+   CSP / HSTS                   URL query +        TLS certificate /
+   Frame protection             HTML form fields   legacy protocol
+   MIME sniffing                GET / optional     Cookie flags
+   Version banners              POST               (Secure/HttpOnly/
+                                Duplicate params   SameSite)
+                                preserved          security.txt /
+                                     |             robots.txt exposure
+                            +--------+---------+
+                            |                  |
+                            v                  v
+                       XSS scanner        SQLi scanner
+                       Unique marker      Baseline response
+                       Raw reflection     New DB error signature
+                            |                  |
+            +---------------+------------------+---------------+
             |
             v
 Report (models.py / reporter/output.py)
   Rich terminal summary + JSON + escaped, script-free HTML
   Findings / remediation / evidence / coverage status / limitations
+  Heuristic 0-100 score (High -15 / Medium -8 / Low -4)
 
 Validation: loopback-only SQLite + HTML fixtures, pytest integration tests
 '''

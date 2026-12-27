@@ -15,32 +15,38 @@
     .note{padding:20px 24px;background:#e6eef5;margin-top:24px;border-left:4px solid #52728e}li{margin:6px 0}
     @media(max-width:700px){main{padding:20px 12px}.cards{grid-template-columns:repeat(2,1fr)}td,th{padding:8px}h1{font-size:30px}}
     </style><main><header><div class="eyebrow">PYTHON · WEB SECURITY · LOCAL VALIDATION</div>
-    <h1>PyVulnScan / Scan report</h1><p>http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1</p><small>UTC 2026-11-29T18:13:18.366270+00:00</small>
-    <p>Status: <b>complete</b> · Requests: 23 · Injection points: 4</p>
-    </header><div class="cards"><div class="card"><small>High</small><strong>2</strong></div><div class="card"><small>Medium</small><strong>3</strong></div><div class="card"><small>Low</small><strong>2</strong></div><div class="card"><small>Info</small><strong>1</strong></div></div><h2>탐지 결과 / Findings</h2>
+    <h1>PyVulnScan / Scan report</h1><p>http://127.0.0.1:33641/vulnerable?q=hello&amp;id=1</p><small>UTC 2026-12-26T23:49:19.070375+00:00</small>
+    <p>Status: <b>complete</b> · Requests: 25 · Injection points: 4 · Score: 30/100</p>
+    </header><div class="cards"><div class="card"><small>High</small><strong>2</strong></div><div class="card"><small>Medium</small><strong>4</strong></div><div class="card"><small>Low</small><strong>2</strong></div><div class="card"><small>Info</small><strong>2</strong></div></div><h2>탐지 결과 / Findings</h2>
     <table><thead><tr><th>Severity</th><th>Check / Target</th><th>Evidence / Remediation</th></tr></thead><tbody><tr><td><span class="severity Medium">Medium</span></td>
         <td><b>Missing Content-Security-Policy</b><p>GET · — · index —</p>
-        <small>http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1</small></td><td><code>Content-Security-Policy is absent or empty.</code><p>허용할 스크립트 출처를 정의한 Content-Security-Policy를 설정하십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable?q=hello&amp;id=1</small></td><td><code>Content-Security-Policy is absent or empty.</code><p>허용할 스크립트 출처를 정의한 Content-Security-Policy를 설정하십시오.</p>
         <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Low">Low</span></td>
         <td><b>Missing frame protection</b><p>GET · — · index —</p>
-        <small>http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1</small></td><td><code>No DENY/SAMEORIGIN X-Frame-Options or CSP frame-ancestors directive.</code><p>X-Frame-Options: DENY/SAMEORIGIN 또는 CSP frame-ancestors를 설정하십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable?q=hello&amp;id=1</small></td><td><code>No DENY/SAMEORIGIN X-Frame-Options or CSP frame-ancestors directive.</code><p>X-Frame-Options: DENY/SAMEORIGIN 또는 CSP frame-ancestors를 설정하십시오.</p>
         <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Low">Low</span></td>
         <td><b>Missing X-Content-Type-Options</b><p>GET · — · index —</p>
-        <small>http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1</small></td><td><code>X-Content-Type-Options: nosniff is absent.</code><p>X-Content-Type-Options: nosniff를 설정하십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable?q=hello&amp;id=1</small></td><td><code>X-Content-Type-Options: nosniff is absent.</code><p>X-Content-Type-Options: nosniff를 설정하십시오.</p>
         <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Info">Info</span></td>
         <td><b>Server version disclosure</b><p>GET · — · index —</p>
-        <small>http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1</small></td><td><code>Server: PyVulnScan-Lab/1.0 </code><p>불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable?q=hello&amp;id=1</small></td><td><code>Server: PyVulnScan-Lab/1.0</code><p>불필요한 서버 및 프레임워크 버전 배너를 제거하십시오.</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Medium">Medium</span></td>
+        <td><b>Cleartext HTTP target</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:33641/vulnerable?q=hello&amp;id=1</small></td><td><code>Target URL uses plain HTTP; traffic is not encrypted in transit.</code><p>HTTPS를 제공하고 HTTP 요청을 HTTPS로 리다이렉트한 뒤 HSTS를 설정하십시오. (CWE-319)</p>
+        <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Info">Info</span></td>
+        <td><b>No security.txt</b><p>GET · — · index —</p>
+        <small>http://127.0.0.1:33641/.well-known/security.txt</small></td><td><code>/.well-known/security.txt not found (HTTP 404).</code><p>취약점 신고 창구로 RFC 9116 security.txt 게시를 검토하십시오.</p>
         <small>Confidence: configuration</small></td></tr><tr><td><span class="severity Medium">Medium</span></td>
         <td><b>Potential Reflected XSS</b><p>GET · q · index 0</p>
-        <small>http://127.0.0.1:53742/vulnerable?q=%22%3E%3Cscript%3Ealert%28%27PVS_XSS_55ea5688d50f4397%27%29%3C%2Fscript%3E&amp;id=1</small></td><td><code>&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_55ea5688d50f4397&#x27;)&lt;/script&gt;</code><p>출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable?q=%22%3E%3Cscript%3Ealert%28%27PVS_XSS_3f4b2ee7d442426f%27%29%3C%2Fscript%3E&amp;id=1</small></td><td><code>&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_3f4b2ee7d442426f&#x27;)&lt;/script&gt;</code><p>출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.</p>
         <small>Confidence: unescaped-reflection</small></td></tr><tr><td><span class="severity High">High</span></td>
         <td><b>Potential Error-based SQL Injection</b><p>GET · id · index 1</p>
-        <small>http://127.0.0.1:53742/vulnerable?q=hello&amp;id=1%27</small></td><td><code>SQLite: SQLite error: unrecognized token: &quot;&#x27;&quot; &lt;/</code><p>Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable?q=hello&amp;id=1%27</small></td><td><code>SQLite: SQLite error: unrecognized token: &quot;&#x27;&quot; &lt;/</code><p>Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.</p>
         <small>Confidence: new-error-signature</small></td></tr><tr><td><span class="severity Medium">Medium</span></td>
         <td><b>Potential Reflected XSS</b><p>POST · q · index 0</p>
-        <small>http://127.0.0.1:53742/vulnerable</small></td><td><code>&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_c6a8cede27ba4ee7&#x27;)&lt;/script&gt;</code><p>출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable</small></td><td><code>&quot;&gt;&lt;script&gt;alert(&#x27;PVS_XSS_4185759fab1f4288&#x27;)&lt;/script&gt;</code><p>출력 컨텍스트에 맞는 HTML/속성/JavaScript 인코딩을 적용하십시오.</p>
         <small>Confidence: unescaped-reflection</small></td></tr><tr><td><span class="severity High">High</span></td>
         <td><b>Potential Error-based SQL Injection</b><p>POST · id · index 1</p>
-        <small>http://127.0.0.1:53742/vulnerable</small></td><td><code>SQLite: SQLite error: unrecognized token: &quot;&#x27;&quot; &lt;/</code><p>Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.</p>
+        <small>http://127.0.0.1:33641/vulnerable</small></td><td><code>SQLite: SQLite error: unrecognized token: &quot;&#x27;&quot; &lt;/</code><p>Prepared Statement(Parameterized Query)를 적용하고 DB 오류를 외부에 노출하지 마십시오.</p>
         <small>Confidence: new-error-signature</small></td></tr></tbody></table>
-    <div class="note"><b>범위 및 해석</b><ul><li>XSS results identify unescaped HTML reflection; browser execution is not verified.</li><li>SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.</li><li>Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.</li></ul></div></main></html>
+    <div class="note"><b>범위 및 해석</b><ul><li>XSS results identify unescaped HTML reflection; browser execution is not verified.</li><li>SQLi results identify new database error signatures relative to a baseline; exploitation is not verified.</li><li>Single-page discovery only. No JavaScript execution, authentication workflow, stored/blind XSS or blind SQLi checks.</li><li>TLS, cookie and exposure checks cover the target origin and initial response only; the score is a heuristic summary, not a security rating.</li></ul></div></main></html>

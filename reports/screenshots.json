@@ -20,8 +20,8 @@
   {
     "file": "04-architecture.png",
     "width": 1440,
-    "height": 1111,
-    "sha256": "459fc8df6789857a3b41dcd1bcfa3c89fbebf868d92d169e4383f5f465e7a2f6"
+    "height": 1234,
+    "sha256": "ac01d96d16b3d42f644105a422e974360e4f2b045ba56e61b6484daf4f6b44d2"
   },
   {
     "file": "05-xss-code.png",
@@ -50,8 +50,8 @@
   {
     "file": "09-tests.png",
     "width": 1440,
-    "height": 1100,
-    "sha256": "28f90e0a39e555ebbc7989806dd341a91dd1dd36246f43713483970feb1d9773"
+    "height": 358,
+    "sha256": "807e39e1e8b9a4ecf6e04c854e2e6c684c8cb69bb6b272f0e07c07f8c362c9df"
   },
   {
     "file": "10-json-report.png",

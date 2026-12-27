@@ -1,11 +1,11 @@
 PyVulnScan 1.0 | Authorized web security checks
-Target: http://127.0.0.1:53742/vulnerable?q=hello&id=1
-Status: complete | Requests: 23 | Injection points: 4
-High: 2 | Medium: 3 | Low: 2 | Info: 1
+Target: http://127.0.0.1:33641/vulnerable?q=hello&id=1
+Status: complete | Requests: 25 | Injection points: 4
+High: 2 | Medium: 4 | Low: 2 | Info: 2 | Score: 30/100
                                          Findings (heuristic checks)                                          
-┌──────────┬─────────────────────────────────────┬────────────────────┬──────────────────────────────────────┐
-│ Severity │ Finding                             │ Method / Parameter │ Evidence                             │
-├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Severity ┃ Finding                             ┃ Method / Parameter ┃ Evidence                             ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
 │ Medium   │ Missing Content-Security-Policy     │ GET / -            │ Content-Security-Policy is absent or │
 │          │                                     │                    │ empty.                               │
 ├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
@@ -17,14 +17,20 @@ High: 2 | Medium: 3 | Low: 2 | Info: 1
 ├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
 │ Info     │ Server version disclosure           │ GET / -            │ Server: PyVulnScan-Lab/1.0           │
 ├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
-│ Medium   │ Potential Reflected XSS             │ GET / q            │ "><script>alert('PVS_XSS_55ea5688d50 │
-│          │                                     │                    │ f4397')</script>                     │
+│ Medium   │ Cleartext HTTP target               │ GET / -            │ Target URL uses plain HTTP; traffic  │
+│          │                                     │                    │ is not encrypted in transit.         │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Info     │ No security.txt                     │ GET / -            │ /.well-known/security.txt not found  │
+│          │                                     │                    │ (HTTP 404).                          │
+├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
+│ Medium   │ Potential Reflected XSS             │ GET / q            │ "><script>alert('PVS_XSS_3f4b2ee7d44 │
+│          │                                     │                    │ 2426f')</script>                     │
 ├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
 │ High     │ Potential Error-based SQL Injection │ GET / id           │ SQLite: SQLite error: unrecognized   │
 │          │                                     │                    │ token: "'" </                        │
 ├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
-│ Medium   │ Potential Reflected XSS             │ POST / q           │ "><script>alert('PVS_XSS_c6a8cede27b │
-│          │                                     │                    │ a4ee7')</script>                     │
+│ Medium   │ Potential Reflected XSS             │ POST / q           │ "><script>alert('PVS_XSS_4185759fab1 │
+│          │                                     │                    │ f4288')</script>                     │
 ├──────────┼─────────────────────────────────────┼────────────────────┼──────────────────────────────────────┤
 │ High     │ Potential Error-based SQL Injection │ POST / id          │ SQLite: SQLite error: unrecognized   │
 │          │                                     │                    │ token: "'" </                        │

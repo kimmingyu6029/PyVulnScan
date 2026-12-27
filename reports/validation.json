@@ -1,32 +1,32 @@
 {
-  "generated_at_utc": "2026-11-29T18:13:20.224147+00:00",
-  "python": "3.14.3",
-  "platform": "Windows-11-10.0.26200-SP0",
+  "generated_at_utc": "2026-12-26T23:49:20.594733+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
   "test_exit_code": 0,
   "validation_scope": "Loopback-only sqlite3 + HTML fixtures; no external targets scanned",
   "results": {
     "vulnerable": {
-      "target": "http://127.0.0.1:53742/vulnerable?q=hello&id=1",
+      "target": "http://127.0.0.1:33641/vulnerable?q=hello&id=1",
       "status": "complete",
-      "requests_sent": 23,
+      "requests_sent": 25,
       "injection_points": 4,
       "summary": {
         "High": 2,
-        "Medium": 3,
+        "Medium": 4,
         "Low": 2,
-        "Info": 1
+        "Info": 2
       }
     },
     "safe": {
-      "target": "http://127.0.0.1:53742/safe?q=hello&id=1",
+      "target": "http://127.0.0.1:33641/safe?q=hello&id=1",
       "status": "complete",
-      "requests_sent": 33,
+      "requests_sent": 35,
       "injection_points": 4,
       "summary": {
         "High": 0,
-        "Medium": 0,
+        "Medium": 1,
         "Low": 0,
-        "Info": 0
+        "Info": 1
       }
     }
   }
